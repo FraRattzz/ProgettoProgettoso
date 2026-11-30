@@ -4,9 +4,12 @@ VIDEOGIOCO
 
 APP
 -Bar scuola(ordini + eventuali pagamenti)
+-Duolingo ma per i linguaggi di programmazione 
+
 
 SITI
 -Pc builder tye shi (requisiti in base a ufficio/gaming prezzo etc etc)-->modellino 3d extra
+-Duolingo ma per i linguaggi di programmazione 
 
 
 
