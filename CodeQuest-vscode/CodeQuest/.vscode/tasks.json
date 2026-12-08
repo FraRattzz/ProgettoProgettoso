@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compila JAR",
+      "type": "process",
+      "command": "sh",
+      "args": ["build.sh"],
+      "windows": {
+        "command": "cmd.exe",
+        "args": ["/d", "/c", ".\\build.bat"]
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Compila ed esegui JAR",
+      "type": "process",
+      "command": "java",
+      "args": ["-jar", "CodeQuest.jar"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compila JAR",
+      "problemMatcher": []
+    }
+  ]
+}

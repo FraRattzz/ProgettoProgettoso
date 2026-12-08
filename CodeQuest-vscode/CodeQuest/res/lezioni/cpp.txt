@@ -1,0 +1,152 @@
+%% Corso C++
+@corso
+nome: C++
+sigla: C++
+colore: #00599C
+descrizione: Prestazioni e controllo della memoria
+ignoramaiuscole: no
+
+@lezione Le basi
+@completa
+D: Includi la libreria per l'input e l'output.
+C: #include <___>
+R: iostream
+@scelta
+D: Quale istruzione stampa del testo?
++ std::cout << "Ciao";
+- std::cin >> "Ciao";
+- System.out.print("Ciao");
+- std::cout >> "Ciao";
+S: cout usa <<, cin usa >>.
+@ordina
+D: Leggi da tastiera un valore nella variabile n.
+T: std::cin | >> | n | ;
+X: << | std::cout
+@vf
+D: Ogni programma C++ eseguibile ha una funzione main.
+R: Vero
+@scelta
+D: Cosa stampa questo codice?
+C: std::cout << 9 % 4;
++ 1
+- 2
+- 2.25
+- 0
+S: % calcola il resto della divisione.
+@abbina
+D: Collega il tipo al contenuto.
+P: int <-> numero intero
+P: double <-> numero con la virgola
+P: char <-> singolo carattere
+P: std::string <-> sequenza di caratteri
+
+@lezione Controllo e funzioni
+@completa
+D: Completa la funzione che non restituisce nulla.
+C: ___ saluta() {
+C:   std::cout << "Ciao";
+C: }
+R: void
+@scelta
+D: Cosa stampa questo codice?
+C: int x = 5;
+C: std::cout << x++;
+C: std::cout << x;
++ 56
+- 66
+- 55
+- 65
+S: x++ restituisce il valore vecchio e poi incrementa.
+@ordina
+D: Scrivi l'intestazione di un ciclo da 0 a 9.
+T: for | (int i = 0; | i < 10; | i++)
+X: i <= 10;
+@vf
+D: Passando un argomento per valore, la funzione modifica la variabile originale.
+R: Falso
+S: La funzione lavora su una copia.
+@completa
+D: Passa x per riferimento, così la funzione può modificarlo.
+C: void raddoppia(int___ x) {
+C:   x *= 2;
+C: }
+R: &
+@scelta
+D: Quale parola chiave fa dedurre il tipo al compilatore?
++ auto
+- var
+- let
+- any
+
+@lezione Puntatori e memoria
+@completa
+D: Salva nel puntatore l'indirizzo di x.
+C: int x = 10;
+C: int* p = ___x;
+R: &
+@scelta
+D: Cosa stampa questo codice?
+C: int a = 3;
+C: int* p = &a;
+C: *p = 7;
+C: std::cout << a;
++ 7
+- 3
+- L'indirizzo di a
+- Errore di compilazione
+S: *p accede alla variabile puntata.
+@abbina
+D: Collega la sintassi al significato.
+P: &x <-> indirizzo di x
+P: *p <-> valore puntato da p
+P: nullptr <-> puntatore nullo
+P: p->nome <-> membro tramite puntatore
+@vf
+D: La memoria allocata con new[] va liberata con delete[].
+R: Vero
+@ordina
+D: Crea un puntatore intelligente a un intero.
+T: auto p = | std::make_unique<int> | (5); 
+X: delete | malloc
+S: unique_ptr libera la memoria automaticamente.
+@scelta
+D: Cos'è un memory leak?
++ Memoria allocata e mai liberata
+- Un accesso a un array fuori dai limiti
+- Una variabile non inizializzata
+- Una divisione per zero
+
+@lezione Classi e STL
+@completa
+D: Aggiungi un elemento in fondo al vector.
+C: std::vector<int> v;
+C: v.___(42);
+R: push_back
+R: emplace_back
+@scelta
+D: In una class, qual è l'accesso predefinito dei membri?
++ private
+- public
+- protected
+- internal
+S: In una struct invece è public.
+@vf
+D: La definizione di una classe termina con un punto e virgola.
+R: Vero
+@abbina
+D: Collega il contenitore alla caratteristica.
+P: std::vector <-> array dinamico
+P: std::map <-> coppie ordinate per chiave
+P: std::set <-> valori unici ordinati
+P: std::queue <-> primo entrato, primo uscito
+@ordina
+D: Dichiara che Cane deriva pubblicamente da Animale.
+T: class | Cane | : | public | Animale
+X: extends | ->
+@scelta
+D: Come si chiama il metodo eseguito quando un oggetto viene distrutto?
++ distruttore
+- costruttore
+- finalizzatore statico
+- garbage collector
+S: Il distruttore ha il nome della classe preceduto da ~.

@@ -1,0 +1,149 @@
+%% Corso C#
+@corso
+nome: C#
+sigla: C#
+colore: #7B3FA0
+descrizione: Il linguaggio principale della piattaforma .NET
+ignoramaiuscole: no
+
+@lezione Le basi
+@completa
+D: Stampa una riga nella console.
+C: Console.___("Ciao");
+R: WriteLine
+@scelta
+D: Quale direttiva rende disponibile Console senza scrivere il nome completo?
++ using System;
+- import System;
+- #include <System>
+- require System;
+@ordina
+D: Dichiara una stringa nome con valore Sara.
+T: string | nome | = | "Sara" | ;
+X: 'Sara' | let
+@vf
+D: Una variabile dichiarata con var può cambiare tipo dopo l'inizializzazione.
+R: Falso
+S: var deduce il tipo in compilazione; poi il tipo resta fisso.
+@scelta
+D: Cosa stampa questo codice?
+C: int eta = 20;
+C: Console.WriteLine($"Ho {eta} anni");
++ Ho 20 anni
+- Ho {eta} anni
+- $Ho 20 anni
+- Ho eta anni
+S: Il simbolo $ attiva l'interpolazione delle stringhe.
+@abbina
+D: Collega il tipo a un valore adatto.
+P: int <-> 100
+P: decimal <-> 19.99m
+P: bool <-> true
+P: char <-> 'x'
+
+@lezione Controllo del flusso
+@completa
+D: Scorri tutti i numeri della collezione.
+C: foreach (var n ___ numeri)
+C: {
+C:   Console.WriteLine(n);
+C: }
+R: in
+@scelta
+D: Cosa stampa questo codice?
+C: int x = 4;
+C: Console.WriteLine(x > 3 ? "si" : "no");
++ si
+- no
+- true
+- 4
+S: È l'operatore ternario: condizione ? vero : falso.
+@ordina
+D: Converti la stringa testo in un intero.
+T: int n = | int.Parse | (testo); 
+X: (int) | toInt
+S: Per input non affidabili è preferibile int.TryParse.
+@vf
+D: In C# l'operatore == tra due string confronta il contenuto.
+R: Vero
+@completa
+D: Completa il ramo predefinito dello switch.
+C: switch (giorno)
+C: {
+C:   ___:
+C:     Console.WriteLine("?");
+C:     break;
+C: }
+R: default
+@scelta
+D: Cosa fa l'operatore ?? in a ?? b?
++ Restituisce b se a è null, altrimenti a
+- Confronta a e b
+- Restituisce a solo se b è null
+- Genera un'eccezione se a è null
+
+@lezione Classi e proprietà
+@completa
+D: Completa la proprietà automatica in lettura e scrittura.
+C: public string Nome { get; ___; }
+R: set
+@scelta
+D: Come si indica che Gatto eredita da Animale?
++ class Gatto : Animale
+- class Gatto extends Animale
+- class Gatto inherits Animale
+- class Gatto <- Animale
+@abbina
+D: Collega la parola chiave al significato.
+P: virtual <-> metodo ridefinibile
+P: override <-> ridefinisce un metodo
+P: abstract <-> da implementare nelle derivate
+P: sealed <-> non estendibile
+@ordina
+D: Crea un oggetto Auto.
+T: Auto | a | = | new | Auto() | ;
+X: create
+@vf
+D: Una classe può implementare più interfacce.
+R: Vero
+@scelta
+D: Qual è un modo sicuro per rilasciare una risorsa IDisposable?
++ Con l'istruzione using
+- Con l'istruzione delete
+- Con il metodo Finalize chiamato a mano
+- Non serve mai rilasciarle
+
+@lezione Collezioni e LINQ
+@completa
+D: Aggiungi un elemento alla lista.
+C: var lista = new List<int>();
+C: lista.___(5);
+R: Add
+@scelta
+D: Quale proprietà indica quanti elementi ha una List<T>?
++ Count
+- Length
+- Size
+- Total
+S: Length si usa con array e stringhe.
+@scelta
+D: Cosa contiene pari?
+C: var v = new[] { 1, 2, 3, 4 };
+C: var pari = v.Where(n => n % 2 == 0);
++ 2 e 4
+- 1 e 3
+- true, false
+- Solo 4
+@abbina
+D: Collega il metodo LINQ alla sua funzione.
+P: Select <-> trasforma gli elementi
+P: Where <-> filtra gli elementi
+P: OrderBy <-> ordina gli elementi
+P: Sum <-> somma i valori
+@ordina
+D: Dichiara un dizionario da string a int.
+T: var d = new | Dictionary<string, int> | (); 
+X: Map<string, int> | [ ]
+@vf
+D: await si usa per attendere il completamento di un Task senza bloccare il thread.
+R: Vero

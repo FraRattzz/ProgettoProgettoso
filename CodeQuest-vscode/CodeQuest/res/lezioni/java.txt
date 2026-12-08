@@ -1,0 +1,150 @@
+%% Corso Java
+@corso
+nome: Java
+sigla: Java
+colore: #E76F00
+descrizione: Programmazione a oggetti, ovunque giri una JVM
+ignoramaiuscole: no
+
+@lezione Le basi
+@completa
+D: Completa il metodo di avvio del programma.
+C: public static void ___(String[] args) {
+C: }
+R: main
+@scelta
+D: Quale istruzione stampa una riga a video?
++ System.out.println("Ciao");
+- console.log("Ciao");
+- print("Ciao")
+- System.print.line("Ciao");
+@ordina
+D: Dichiara una variabile intera x uguale a 5.
+T: int | x | = | 5 | ;
+X: var: | Integer()
+@vf
+D: Il file di una classe public chiamata Auto deve chiamarsi Auto.java.
+R: Vero
+@abbina
+D: Collega il tipo a un valore adatto.
+P: int <-> 42
+P: double <-> 3.14
+P: boolean <-> false
+P: char <-> 'A'
+P: String <-> "ciao"
+@scelta
+D: Cosa stampa questo codice?
+C: System.out.println(7 / 2);
++ 3
+- 3.5
+- 4
+- 3.0
+S: La divisione tra interi tronca il risultato.
+
+@lezione Controllo del flusso
+@scelta
+D: Come si confronta il contenuto di due stringhe a e b?
++ a.equals(b)
+- a == b
+- a = b
+- a.same(b)
+S: == confronta i riferimenti, equals il contenuto.
+@completa
+D: Completa il ciclo che stampa i numeri da 1 a 5.
+C: for (int i = 1; i ___ 5; i++) {
+C:   System.out.println(i);
+C: }
+R: <=
+@scelta
+D: Cosa stampa questo codice?
+C: int s = 0;
+C: for (int i = 1; i <= 4; i++) s += i;
+C: System.out.println(s);
++ 10
+- 4
+- 6
+- 15
+S: 1 + 2 + 3 + 4 = 10.
+@vf
+D: In uno switch classico con i due punti, senza break l'esecuzione prosegue nel case successivo.
+R: Vero
+@ordina
+D: Verifica se n è pari, confrontando il resto con 0 (scrivi il resto a sinistra).
+T: if | ( | n | % | 2 | == | 0 | )
+X: / | =
+@completa
+D: Passa direttamente all'iterazione successiva.
+C: for (int i = 0; i < 10; i++) {
+C:   if (i % 2 == 0) ___;
+C:   System.out.println(i);
+C: }
+R: continue
+
+@lezione Classi e oggetti
+@completa
+D: Crea un nuovo oggetto di tipo Cane.
+C: Cane fido = ___ Cane();
+R: new
+@scelta
+D: Quale metodo speciale inizializza un oggetto appena creato?
++ il costruttore
+- il distruttore
+- il metodo main
+- il getter
+@abbina
+D: Collega il modificatore al significato.
+P: private <-> visibile solo nella classe
+P: public <-> visibile ovunque
+P: static <-> appartiene alla classe
+P: final <-> non riassegnabile
+@ordina
+D: Dichiara che Gatto eredita da Animale.
+T: class | Gatto | extends | Animale | { }
+X: implements | inherits
+@vf
+D: Una classe Java può estendere più classi contemporaneamente.
+R: Falso
+S: Si può estendere una sola classe, ma implementare più interfacce.
+@completa
+D: Riferisciti all'attributo dell'oggetto corrente.
+C: public Cane(String nome) {
+C:   ___.nome = nome;
+C: }
+R: this
+
+@lezione Array e collezioni
+@scelta
+D: Come si ottiene la lunghezza di un array v?
++ v.length
+- v.length()
+- v.size()
+- len(v)
+S: Per gli array è un campo, per le stringhe un metodo.
+@completa
+D: Aggiungi un elemento alla lista.
+C: List<String> nomi = new ArrayList<>();
+C: nomi.___("Luca");
+R: add
+@scelta
+D: Cosa succede con questo codice?
+C: int[] v = new int[3];
+C: System.out.println(v[3]);
++ Viene lanciata ArrayIndexOutOfBoundsException
+- Stampa 0
+- Stampa null
+- Non compila
+S: Gli indici validi vanno da 0 a 2.
+@ordina
+D: Scrivi un ciclo for-each sui nomi.
+T: for | ( | String | n | : | nomi | )
+X: in | foreach
+@vf
+D: Una HashMap garantisce che le chiavi restino nell'ordine di inserimento.
+R: Falso
+S: Per mantenere l'ordine di inserimento si usa LinkedHashMap.
+@abbina
+D: Collega la struttura alla caratteristica.
+P: ArrayList <-> lista con accesso per indice
+P: HashSet <-> nessun duplicato
+P: HashMap <-> coppie chiave e valore
+P: ArrayDeque <-> coda a due estremità

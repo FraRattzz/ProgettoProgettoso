@@ -1,0 +1,149 @@
+%% Corso Python
+@corso
+nome: Python
+sigla: Py
+colore: #3776AB
+descrizione: Sintassi chiara, ideale per iniziare e automatizzare
+ignoramaiuscole: no
+
+@lezione Le basi
+@completa
+D: Stampa un saluto.
+C: ___("Ciao")
+R: print
+@scelta
+D: Come si scrive un commento su una riga?
++ # commento
+- // commento
+- /* commento */
+- -- commento
+@ordina
+D: Assegna 5 alla variabile x.
+T: x | = | 5
+X: int | ==
+@vf
+D: In Python l'indentazione fa parte della sintassi.
+R: Vero
+@scelta
+D: Cosa stampa questo codice?
+C: print(7 // 2)
++ 3
+- 3.5
+- 4
+- 1
+S: // è la divisione intera (arrotonda verso il basso).
+@abbina
+D: Collega il valore al suo tipo.
+P: 10 <-> int
+P: 2.5 <-> float
+P: "ciao" <-> str
+P: True <-> bool
+P: [1, 2] <-> list
+
+@lezione Condizioni e cicli
+@completa
+D: Aggiungi la seconda condizione.
+C: if x > 0:
+C:     print("positivo")
+C: ___ x < 0:
+C:     print("negativo")
+R: elif
+@scelta
+D: Cosa stampa questo codice?
+C: for i in range(3):
+C:     print(i, end=" ")
++ 0 1 2
+- 1 2 3
+- 0 1 2 3
+- 3
+@ordina
+D: Scrivi un ciclo sugli elementi di nomi.
+T: for | n | in | nomi | :
+X: of | {
+@vf
+D: range(1, 5) include il numero 5.
+R: Falso
+S: L'estremo finale è escluso.
+@completa
+D: Interrompi il ciclo.
+C: while True:
+C:     if input() == "esci":
+C:         ___
+R: break
+@scelta
+D: Quale espressione è vera se x è tra 1 e 10, estremi compresi?
++ 1 <= x <= 10
+- x in (1, 10)
+- 1 < x < 10
+- x >= 1 or x <= 10
+
+@lezione Liste e dizionari
+@scelta
+D: Cosa stampa questo codice?
+C: v = [10, 20, 30]
+C: print(v[-1])
++ 30
+- 10
+- 20
+- Errore
+S: L'indice -1 è l'ultimo elemento.
+@completa
+D: Aggiungi un elemento in fondo alla lista.
+C: v = []
+C: v.___(1)
+R: append
+@scelta
+D: Cosa stampa questo codice?
+C: v = [0, 1, 2, 3, 4]
+C: print(v[1:3])
++ [1, 2]
+- [1, 2, 3]
+- [0, 1, 2]
+- [2, 3]
+@vf
+D: Le tuple si possono modificare dopo la creazione.
+R: Falso
+@ordina
+D: Crea un dizionario con la chiave nome.
+T: d | = | { | "nome": | "Eva" | }
+X: [ | =>
+@abbina
+D: Collega l'espressione al risultato.
+P: len([1, 2, 3]) <-> 3
+P: sum([1, 2, 3]) <-> 6
+P: max([1, 2, 9]) <-> 9
+P: sorted([3, 1, 2]) <-> [1, 2, 3]
+
+@lezione Funzioni e classi
+@completa
+D: Definisci una funzione.
+C: ___ somma(a, b):
+C:     return a + b
+R: def
+@scelta
+D: Come si chiama il metodo che inizializza un oggetto?
++ __init__
+- __start__
+- constructor
+- __create__
+@completa
+D: Completa il primo parametro del metodo, secondo la convenzione.
+C: class Cane:
+C:     def abbaia(___):
+C:         print("Bau")
+R: self
+@ordina
+D: Importa solo la funzione sqrt dal modulo math.
+T: from | math | import | sqrt
+X: include | using
+@scelta
+D: Cosa stampa questo codice?
+C: print([x * x for x in range(4)])
++ [0, 1, 4, 9]
+- [1, 4, 9, 16]
+- [0, 2, 4, 6]
+- [0, 1, 2, 3]
+S: È una list comprehension.
+@vf
+D: Il blocco with chiude automaticamente un file aperto con open().
+R: Vero

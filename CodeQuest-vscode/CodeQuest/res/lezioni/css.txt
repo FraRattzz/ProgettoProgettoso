@@ -1,0 +1,146 @@
+%% Corso CSS
+@corso
+nome: CSS
+sigla: {}
+colore: #1572B6
+descrizione: Colori, spazi e layout delle pagine web
+ignoramaiuscole: si
+
+@lezione Le basi
+@scelta
+D: Cosa significa CSS?
++ Cascading Style Sheets
+- Creative Style System
+- Computer Styled Sections
+- Colorful Style Sheets
+@completa
+D: Colora di rosso il testo dei paragrafi.
+C: p {
+C:   ___: red;
+C: }
+R: color
+S: color imposta il colore del testo.
+@ordina
+D: Componi una regola che rende blu i titoli h1.
+T: h1 | { | color: | blue; | }
+X: text:
+@vf
+D: background-color cambia il colore del testo.
+R: Falso
+S: Cambia il colore dello sfondo.
+@scelta
+D: Quale proprietà cambia la dimensione del testo?
++ font-size
+- text-size
+- font-style
+- size
+@abbina
+D: Collega la proprietà al suo effetto.
+P: font-weight <-> spessore del carattere
+P: text-align <-> allineamento del testo
+P: font-family <-> tipo di carattere
+P: line-height <-> altezza della riga
+
+@lezione I selettori
+@scelta
+D: Come si seleziona l'elemento con id "menu"?
++ #menu
+- .menu
+- menu
+- *menu
+S: # per gli id, il punto per le classi.
+@completa
+D: Seleziona tutti gli elementi con classe "avviso".
+C: ___avviso {
+C:   color: orange;
+C: }
+R: .
+@scelta
+D: Cosa seleziona "div p"?
++ I p che si trovano dentro un div, a qualsiasi livello
+- Solo i p figli diretti di un div
+- Tutti i div e tutti i p
+- Il p subito dopo un div
+S: Lo spazio indica i discendenti. Per i figli diretti si usa >.
+@vf
+D: Un selettore id è più specifico di un selettore di classe.
+R: Vero
+@abbina
+D: Collega il selettore a ciò che seleziona.
+P: * <-> tutti gli elementi
+P: a:hover <-> link sotto il mouse
+P: h1, h2 <-> sia h1 sia h2
+P: ul > li <-> li figli diretti di ul
+@ordina
+D: Componi una regola che sottolinea i link al passaggio del mouse.
+T: a:hover | { | text-decoration: | underline; | }
+X: a.hover
+
+@lezione Il box model
+@scelta
+D: Qual è lo spazio tra il contenuto e il bordo?
++ padding
+- margin
+- border
+- gap
+S: padding è lo spazio interno, margin quello esterno.
+@completa
+D: Aggiungi 20px di spazio esterno attorno al riquadro.
+C: .box {
+C:   ___: 20px;
+C: }
+R: margin
+@ordina
+D: Componi un bordo nero continuo di 2 pixel (ordine: spessore, stile, colore).
+T: border: | 2px | solid | black;
+X: line
+@vf
+D: Con box-sizing: border-box la larghezza include padding e bordo.
+R: Vero
+@scelta
+D: Nella regola margin: 10px 20px; cosa vale 20px?
++ I margini sinistro e destro
+- I margini sopra e sotto
+- Solo il margine destro
+- Solo il margine sinistro
+S: Con due valori: il primo è verticale, il secondo orizzontale.
+@completa
+D: Arrotonda gli angoli del riquadro.
+C: .box {
+C:   border-___: 8px;
+C: }
+R: radius
+
+@lezione Flexbox
+@completa
+D: Attiva flexbox sul contenitore.
+C: .contenitore {
+C:   display: ___;
+C: }
+R: flex
+@scelta
+D: Con flex-direction: row, quale proprietà allinea gli elementi in orizzontale?
++ justify-content
+- align-items
+- text-align
+- vertical-align
+S: justify-content lavora sull'asse principale.
+@scelta
+D: Quale valore dispone gli elementi in verticale?
++ flex-direction: column
+- flex-direction: vertical
+- flex-wrap: column
+- align-items: column
+@vf
+D: La proprietà gap aggiunge spazio tra gli elementi flex.
+R: Vero
+@ordina
+D: Centra gli elementi sull'asse trasversale.
+T: align-items: | center;
+X: justify-text: | middle;
+@abbina
+D: Collega la proprietà alla sua funzione.
+P: flex-wrap <-> permette di andare a capo
+P: flex-grow <-> quanto un elemento può espandersi
+P: order <-> cambia l'ordine di visualizzazione
+P: align-self <-> allinea un singolo elemento

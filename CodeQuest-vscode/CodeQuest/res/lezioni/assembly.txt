@@ -1,0 +1,156 @@
+%% Corso Assembly: x86 a 32 bit, sintassi Intel (NASM)
+@corso
+nome: Assembly
+sigla: ASM
+colore: #4A5568
+descrizione: x86 a 32 bit con sintassi Intel (NASM), vicino all'hardware
+ignoramaiuscole: si
+
+@lezione Registri e mov
+@scelta
+D: Cos'è un registro?
++ Una piccola memoria velocissima dentro la CPU
+- Un file di log del sistema
+- Un'area del disco fisso
+- Una funzione di libreria
+@completa
+D: Copia il valore 5 nel registro EAX.
+C: ___ eax, 5
+R: mov
+@scelta
+D: Quanto vale ebx alla fine? (sintassi Intel)
+C: mov eax, 7
+C: mov ebx, eax
++ 7
+- 0
+- eax resta vuoto e ebx non cambia
+- 14
+S: Nella sintassi Intel la destinazione è il primo operando.
+@vf
+D: Il registro AL è la parte bassa a 8 bit di EAX.
+R: Vero
+@abbina
+D: Collega la dimensione al registro.
+P: 8 bit <-> al
+P: 16 bit <-> ax
+P: 32 bit <-> eax
+P: 64 bit <-> rax
+@ordina
+D: Copia il contenuto di ecx in edx.
+T: mov | edx | , | ecx
+X: copy | =
+
+@lezione Aritmetica e logica
+@completa
+D: Somma 3 al registro EAX.
+C: ___ eax, 3
+R: add
+@scelta
+D: Quanto vale eax alla fine?
+C: mov eax, 10
+C: sub eax, 4
+C: inc eax
++ 7
+- 6
+- 5
+- 15
+S: 10 - 4 = 6, poi inc aggiunge 1.
+@completa
+D: Azzera EAX con un'operazione logica.
+C: ___ eax, eax
+R: xor
+S: È un idioma molto comune. Anche sub eax, eax azzera il registro.
+R: sub
+@abbina
+D: Collega l'istruzione all'operazione.
+P: inc <-> aggiunge 1
+P: dec <-> toglie 1
+P: neg <-> cambia segno
+P: not <-> inverte tutti i bit
+@scelta
+D: Quanto vale eax alla fine?
+C: mov eax, 3
+C: shl eax, 2
++ 12
+- 6
+- 5
+- 9
+S: Spostare a sinistra di 2 bit equivale a moltiplicare per 4.
+@vf
+D: L'istruzione mul ecx moltiplica EAX per ECX e mette il risultato in EDX:EAX.
+R: Vero
+
+@lezione Salti e cicli
+@scelta
+D: Quale istruzione confronta due valori impostando i flag?
++ cmp
+- mov
+- jmp
+- nop
+S: cmp esegue una sottrazione senza salvare il risultato.
+@completa
+D: Salta a "uguali" se i due valori coincidono.
+C: cmp eax, ebx
+C: ___ uguali
+R: je
+R: jz
+@abbina
+D: Collega il salto alla condizione (confronti con segno).
+P: jmp <-> sempre
+P: jne <-> se diversi
+P: jg <-> se maggiore
+P: jl <-> se minore
+@scelta
+D: Quante volte viene eseguito il corpo del ciclo?
+C:     mov ecx, 4
+C: ciclo:
+C:     inc eax
+C:     loop ciclo
++ 4
+- 3
+- 5
+- Infinite
+S: loop decrementa ECX e salta finché non arriva a zero.
+@ordina
+D: Confronta eax con zero.
+T: cmp | eax | , | 0
+X: jmp | test:
+@vf
+D: L'istruzione jmp salta solo se il flag zero è attivo.
+R: Falso
+S: jmp è un salto incondizionato.
+
+@lezione Stack e funzioni
+@completa
+D: Salva EAX sullo stack.
+C: ___ eax
+R: push
+@scelta
+D: Con quale logica funziona lo stack?
++ LIFO: l'ultimo inserito esce per primo
+- FIFO: il primo inserito esce per primo
+- Accesso in ordine di valore
+- Accesso casuale senza ordine
+@scelta
+D: Quanto vale ebx alla fine?
+C: push 1
+C: push 2
+C: pop ebx
++ 2
+- 1
+- 3
+- 0
+@abbina
+D: Collega istruzione e funzione.
+P: call <-> chiama una procedura
+P: ret <-> torna al chiamante
+P: pop <-> preleva dallo stack
+P: int 0x80 <-> chiamata di sistema (Linux a 32 bit)
+@vf
+D: In x86 lo stack cresce verso indirizzi di memoria più bassi.
+R: Vero
+S: Per questo push diminuisce ESP.
+@ordina
+D: Prepara il frame all'inizio di una funzione.
+T: push ebp | mov ebp, esp
+X: pop ebp | mov esp, ebp

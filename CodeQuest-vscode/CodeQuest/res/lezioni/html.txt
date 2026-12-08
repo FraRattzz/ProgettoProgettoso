@@ -1,0 +1,145 @@
+%% Corso HTML
+@corso
+nome: HTML
+sigla: </>
+colore: #E34F26
+descrizione: La struttura delle pagine web
+ignoramaiuscole: si
+
+@lezione Le basi
+@scelta
+D: Cosa significa HTML?
++ HyperText Markup Language
+- HighTech Modern Language
+- HyperText Machine Language
+- Home Tool Markup Language
+S: HTML è un linguaggio di marcatura: descrive la struttura di una pagina.
+@vf
+D: HTML è un linguaggio di programmazione con cicli e condizioni.
+R: Falso
+S: HTML descrive la struttura. La logica si scrive, per esempio, in JavaScript.
+@completa
+D: Completa il tag di chiusura del paragrafo.
+C: <p>Ciao mondo</___>
+R: p
+S: Il tag di chiusura ha la barra prima del nome.
+@ordina
+D: Componi un titolo principale con scritto Benvenuto.
+T: <h1> | Benvenuto | </h1>
+X: </p> | <title>
+S: h1 è il titolo di livello più alto.
+@scelta
+D: Quale elemento contiene la parte visibile della pagina?
++ <body>
+- <head>
+- <meta>
+- <title>
+S: head contiene le informazioni sul documento, body il contenuto visibile.
+@abbina
+D: Collega ogni tag al suo significato.
+P: <p> <-> paragrafo
+P: <h1> <-> titolo principale
+P: <br> <-> a capo
+P: <hr> <-> linea di separazione
+
+@lezione Link e immagini
+@completa
+D: Quale attributo indica la destinazione del link?
+C: <a ___="https://example.com">Visita</a>
+R: href
+S: href sta per hypertext reference.
+@scelta
+D: Quale attributo di img fornisce un testo alternativo?
++ alt
+- title
+- src
+- text
+S: alt è usato dagli screen reader e appare se l'immagine non si carica.
+@vf
+D: Il tag <img> richiede il tag di chiusura </img>.
+R: Falso
+S: img è un elemento vuoto: non ha contenuto né chiusura.
+@ordina
+D: Componi il tag che mostra l'immagine gatto.png.
+T: <img | src= | "gatto.png" | >
+X: href= | </img>
+S: Per le immagini si usa src, non href.
+@scelta
+D: Come si apre un link in una nuova scheda?
++ target="_blank"
+- target="_new_tab"
+- open="new"
+- rel="tab"
+S: Si usa l'attributo target con valore _blank.
+@completa
+D: Completa l'attributo con il percorso del file.
+C: <img ___="foto.jpg" alt="Foto">
+R: src
+
+@lezione Liste e tabelle
+@scelta
+D: Quale tag crea una lista numerata?
++ <ol>
+- <ul>
+- <li>
+- <dl>
+S: ol = ordered list, ul = unordered list.
+@completa
+D: Completa il tag di ogni voce dell'elenco.
+C: <ul>
+C:   <___>Pane</li>
+C: </ul>
+R: li
+@abbina
+D: Collega i tag delle tabelle.
+P: <table> <-> tabella
+P: <tr> <-> riga
+P: <td> <-> cella di dati
+P: <th> <-> cella di intestazione
+@ordina
+D: Componi una riga di tabella con una cella.
+T: <tr> | <td> | Mario | </td> | </tr>
+S: Le celle stanno sempre dentro una riga.
+@vf
+D: Il tag <li> si può usare sia in <ul> sia in <ol>.
+R: Vero
+@scelta
+D: Quale attributo fa occupare a una cella due colonne?
++ colspan="2"
+- rowspan="2"
+- width="2"
+- cols="2"
+S: colspan unisce colonne, rowspan unisce righe.
+
+@lezione I form
+@scelta
+D: Quale tipo di input nasconde i caratteri digitati?
++ password
+- hidden
+- secret
+- text
+S: type="hidden" non mostra proprio il campo.
+@completa
+D: Completa per creare una casella di spunta.
+C: <input type="___">
+R: checkbox
+@vf
+D: L'attributo required impedisce l'invio del form se il campo è vuoto.
+R: Vero
+S: Il controllo lato client non sostituisce quello sul server.
+@ordina
+D: Componi un pulsante di invio.
+T: <button | type="submit" | > | Invia | </button>
+@scelta
+D: Quale attributo di <label> la collega a un campo?
++ for
+- id
+- name
+- link
+S: Il valore di for deve coincidere con l'id del campo.
+@abbina
+D: Collega il tipo di input al dato.
+P: email <-> indirizzo di posta
+P: number <-> valore numerico
+P: date <-> data del calendario
+P: radio <-> scelta singola in un gruppo

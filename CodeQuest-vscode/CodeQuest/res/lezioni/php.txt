@@ -1,0 +1,145 @@
+%% Corso PHP
+@corso
+nome: PHP
+sigla: PHP
+colore: #777BB4
+descrizione: Pagine web dinamiche lato server
+ignoramaiuscole: no
+
+@lezione Le basi
+@completa
+D: Apri un blocco di codice PHP.
+C: <?___
+C: echo "Ciao";
+R: php
+@scelta
+D: Con quale simbolo iniziano le variabili?
++ $
+- @
+- #
+- &
+@ordina
+D: Assegna il valore 10 alla variabile prezzo.
+T: $prezzo | = | 10 | ;
+X: var | prezzo
+@scelta
+D: Quale operatore concatena due stringhe?
++ . (punto)
+- + (più)
+- & (e commerciale)
+- , (virgola)
+@vf
+D: Il codice PHP viene eseguito nel browser dell'utente.
+R: Falso
+S: Viene eseguito sul server; al browser arriva solo il risultato.
+@scelta
+D: Cosa stampa questo codice?
+C: $n = "mondo";
+C: echo 'Ciao $n';
++ Ciao $n
+- Ciao mondo
+- Errore
+- Ciao
+S: Tra apici singoli le variabili non vengono sostituite.
+
+@lezione Controllo del flusso
+@completa
+D: Scorri tutti gli elementi dell'array.
+C: foreach ($frutti ___ $f) {
+C:   echo $f;
+C: }
+R: as
+@scelta
+D: Cosa restituisce 5 === "5"?
++ false
+- true
+- null
+- Un errore
+S: === richiede stesso valore e stesso tipo.
+@ordina
+D: Scrivi un ramo aggiuntivo per i valori di $voto da 6 in su.
+T: elseif | ( | $voto | >= | 6 | )
+X: elif | =>
+@vf
+D: In PHP le istruzioni si terminano con il punto e virgola.
+R: Vero
+@abbina
+D: Collega la funzione al risultato.
+P: strlen() <-> lunghezza in byte di una stringa
+P: count() <-> numero di elementi di un array
+P: strtoupper() <-> testo in maiuscolo
+P: trim() <-> toglie gli spazi ai lati
+@scelta
+D: Cosa stampa questo codice?
+C: for ($i = 1; $i <= 3; $i++) {
+C:   echo $i;
+C: }
++ 123
+- 1 2 3
+- 012
+- 6
+
+@lezione Array e funzioni
+@completa
+D: Crea un array con la sintassi breve.
+C: $colori = ___"rosso", "verde"];
+R: [
+@scelta
+D: Cosa stampa questo codice?
+C: $p = ["nome" => "Ada", "eta" => 36];
+C: echo $p["nome"];
++ Ada
+- nome
+- 36
+- Array
+S: È un array associativo: si accede tramite la chiave.
+@ordina
+D: Dichiara una funzione somma con due parametri.
+T: function | somma | ($a, $b)
+X: def | (a, b)
+@completa
+D: Restituisci il risultato dalla funzione.
+C: function doppio($x) {
+C:   ___ $x * 2;
+C: }
+R: return
+@scelta
+D: Come si aggiunge un elemento in fondo all'array $v?
++ $v[] = 4;
+- $v.push(4);
+- $v->add(4);
+- $v += 4;
+@vf
+D: Dentro una funzione, le variabili globali sono visibili senza dichiarazioni.
+R: Falso
+S: Servono la parola chiave global o l'array $GLOBALS.
+
+@lezione Web e sicurezza
+@abbina
+D: Collega la variabile al suo contenuto.
+P: $_GET <-> parametri nell'URL
+P: $_POST <-> dati nel corpo della richiesta
+P: $_SESSION <-> dati della sessione utente
+P: $_COOKIE <-> cookie inviati dal browser
+@scelta
+D: Qual è il modo corretto per evitare la SQL injection?
++ Usare query preparate con parametri
+- Concatenare l'input tra apici
+- Usare il metodo GET
+- Nascondere il nome delle tabelle
+@completa
+D: Evita l'XSS quando stampi un dato dell'utente.
+C: echo ___($commento, ENT_QUOTES, "UTF-8");
+R: htmlspecialchars
+@completa
+D: Avvia la sessione prima di usarla.
+C: session___();
+R: _start
+@vf
+D: Le password vanno salvate con password_hash(), non in chiaro.
+R: Vero
+S: Per la verifica si usa password_verify().
+@ordina
+D: Prepara una query sicura con PDO.
+T: $stmt = $pdo-> | prepare( | "SELECT * FROM utenti WHERE id = ?" | );
+X: query( | exec(

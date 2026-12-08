@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Avvia CodeQuest",
+      "request": "launch",
+      "mainClass": "codequest.Main"
+    }
+  ]
+}

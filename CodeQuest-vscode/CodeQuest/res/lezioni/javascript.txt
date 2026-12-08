@@ -1,0 +1,158 @@
+%% Corso JavaScript
+@corso
+nome: JavaScript
+sigla: JS
+colore: #F7DF1E
+descrizione: La logica e l'interattività del web
+ignoramaiuscole: no
+
+@lezione Variabili e tipi
+@scelta
+D: Quale parola chiave dichiara una variabile che non si può riassegnare?
++ const
+- let
+- var
+- static
+S: const blocca la riassegnazione, non rende immutabile il contenuto di un oggetto.
+@completa
+D: Stampa il messaggio nella console.
+C: console.___("Ciao");
+R: log
+@scelta
+D: Cosa stampa questo codice?
+C: console.log(typeof "42");
++ string
+- number
+- text
+- integer
+S: Tra virgolette il valore è una stringa.
+@vf
+D: In JavaScript, "5" === 5 restituisce true.
+R: Falso
+S: === confronta anche il tipo, senza conversioni.
+@ordina
+D: Dichiara una variabile eta con valore 30.
+T: let | eta | = | 30 | ;
+X: int | ==
+@scelta
+D: Cosa stampa questo codice?
+C: console.log("2" + 3);
++ 23
+- 5
+- Errore
+- NaN
+S: Con una stringa, + concatena.
+
+@lezione Condizioni e cicli
+@completa
+D: Completa il ramo alternativo.
+C: if (x > 10) {
+C:   console.log("grande");
+C: } ___ {
+C:   console.log("piccolo");
+C: }
+R: else
+@scelta
+D: Cosa stampa questo codice?
+C: for (let i = 0; i < 3; i++) {
+C:   console.log(i);
+C: }
++ 0 1 2
+- 1 2 3
+- 0 1 2 3
+- 1 2
+S: Si parte da 0 e ci si ferma quando i arriva a 3. Ogni numero va su una riga.
+@ordina
+D: Scrivi l'intestazione di un ciclo che continua finché n è positivo.
+T: while | ( | n | > | 0 | )
+X: until | =<
+@vf
+D: Il blocco di do...while viene eseguito almeno una volta.
+R: Vero
+@abbina
+D: Collega l'operatore al significato.
+P: && <-> e logico
+P: || <-> o logico
+P: ! <-> negazione
+P: !== <-> diverso (valore o tipo)
+@completa
+D: Interrompi subito il ciclo quando i vale 5.
+C: for (let i = 0; i < 10; i++) {
+C:   if (i === 5) ___;
+C: }
+R: break
+
+@lezione Funzioni
+@completa
+D: Restituisci la somma dei due numeri.
+C: function somma(a, b) {
+C:   ___ a + b;
+C: }
+R: return
+@scelta
+D: Quale di queste è una arrow function corretta?
++ const doppio = x => x * 2;
+- const doppio = x -> x * 2;
+- const doppio => x * 2;
+- function => doppio(x) x * 2;
+@scelta
+D: Cosa stampa questo codice?
+C: function f() { }
+C: console.log(f());
++ undefined
+- null
+- 0
+- Errore
+S: Senza return una funzione restituisce undefined.
+@ordina
+D: Chiama la funzione saluta passando il nome Anna.
+T: saluta | ( | "Anna" | ) | ;
+X: call | [
+@vf
+D: Una variabile dichiarata con let dentro una funzione è visibile anche fuori.
+R: Falso
+@scelta
+D: Cosa stampa questo codice?
+C: const f = (a, b = 10) => a + b;
+C: console.log(f(5));
++ 15
+- 5
+- NaN
+- Errore
+S: b usa il valore predefinito 10.
+
+@lezione Array e DOM
+@scelta
+D: Cosa stampa questo codice?
+C: const a = [10, 20, 30];
+C: console.log(a[1]);
++ 20
+- 10
+- 30
+- undefined
+S: Gli indici partono da 0.
+@completa
+D: Aggiungi un elemento in fondo all'array.
+C: const frutta = ["mela"];
+C: frutta.___("pera");
+R: push
+@abbina
+D: Collega il metodo alla sua azione.
+P: map() <-> trasforma ogni elemento
+P: filter() <-> tiene solo alcuni elementi
+P: find() <-> restituisce il primo che corrisponde
+P: join() <-> unisce in una stringa
+@completa
+D: Seleziona l'elemento con id "titolo".
+C: const el = document.___("titolo");
+R: getElementById
+S: Attenzione alle maiuscole: getElementById.
+@ordina
+D: Esegui la funzione avvia al click sul pulsante.
+T: btn.addEventListener( | "click", | avvia | );
+X: "onclick", | avvia()
+S: Si passa la funzione senza parentesi, altrimenti viene eseguita subito.
+@vf
+D: La proprietà textContent interpreta i tag HTML contenuti nella stringa.
+R: Falso
+S: textContent inserisce testo semplice, quindi è più sicuro di innerHTML.
