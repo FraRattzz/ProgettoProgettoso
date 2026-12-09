@@ -30,6 +30,9 @@ public final class LessonLoader {
         String path = "/lezioni/" + id + ".txt";
         InputStream in = LessonLoader.class.getResourceAsStream(path);
         if (in == null) {
+            in = openFallbackStream("lezioni/" + id + ".txt");
+        }
+        if (in == null) {
             throw new IOException("File delle lezioni non trovato: " + path);
         }
         Course course = new Course(id);
@@ -134,5 +137,24 @@ public final class LessonLoader {
 
     private static IllegalStateException error(String path, int line, String message) {
         return new IllegalStateException(path + ", riga " + line + ": " + message);
+    }
+
+    private static InputStream openFallbackStream(String relativePath) throws IOException {
+        String[] candidates = {
+            relativePath,
+            "res/" + relativePath,
+            "out/" + relativePath,
+            "bin/" + relativePath,
+            "CodeQuest/res/" + relativePath,
+            "CodeQuest/out/" + relativePath,
+            "CodeQuest/bin/" + relativePath
+        };
+        for (String cand : candidates) {
+            java.nio.file.Path p = java.nio.file.Paths.get(cand);
+            if (java.nio.file.Files.isRegularFile(p)) {
+                return java.nio.file.Files.newInputStream(p);
+            }
+        }
+        return null;
     }
 }
